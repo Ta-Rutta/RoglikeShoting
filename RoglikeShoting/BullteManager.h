@@ -1,34 +1,37 @@
-﻿#pragma once
+﻿#pragma
+#include "Bullte.h"
 
-
-enum class User
-{
-	player,
-	enemy
-};
-
-
-struct BulletPos { Vec2 pos; };
-
-struct BulletVel { double vel; };
-
-struct BulletUser { User user; };
-
-struct BulletCircle { Circle bullet; };
-
-class BullteManager
+class BulletManager
 {
 private:
-	Array<BulletPos> _BulletPos;
-	Array<BulletVel> _BulletVel;
-	Array<BulletUser> _BulletUser;
+	Array<Bullet> bullets;
 
 public:
 
-	void addBullet();
+	void spawn(const Vec2& pos, const Vec2& velocity)
+	{
+		bullets.emplace_back(pos, velocity);
+	}
 
-	void update();
+	void update(double deltaTime)
+	{
+		for (auto& bullet : bullets)
+		{
+			bullet.update(deltaTime);
+		}
 
-	void draw()const;
+		// 画面外に出た弾を削除
+		bullets.remove_if([](const Bullet& bullet)
+		{
+			return !bullet.getPos().intersects(Scene::Rect());
+		});
+	}
+
+	void draw() const
+	{
+		for (const auto& bullet : bullets)
+		{
+			bullet.draw();
+		}
+	}
 };
-
