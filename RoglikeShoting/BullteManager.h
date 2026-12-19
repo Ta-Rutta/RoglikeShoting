@@ -1,37 +1,24 @@
 ﻿#pragma
 #include "Bullte.h"
+#include "CollisionManager.h"
 
 class BulletManager
 {
 private:
 	Array<Bullet> bullets;
 
+	CollisionManager* _CollisionManager;
+
 public:
 
-	void spawn(const Vec2& pos, const Vec2& velocity)
-	{
-		bullets.emplace_back(pos, velocity);
-	}
+	void spawn(const Vec2& pos, const Vec2& velocity);
 
-	void update(double deltaTime)
-	{
-		for (auto& bullet : bullets)
-		{
-			bullet.update(deltaTime);
-		}
+	void update();
 
-		// 画面外に出た弾を削除
-		bullets.remove_if([](const Bullet& bullet)
-		{
-			return !bullet.getPos().intersects(Scene::Rect());
-		});
-	}
+	void setCollisionManager(CollisionManager* collisionManager);
 
-	void draw() const
-	{
-		for (const auto& bullet : bullets)
-		{
-			bullet.draw();
-		}
-	}
+	
+
+	void draw() const;
+
 };

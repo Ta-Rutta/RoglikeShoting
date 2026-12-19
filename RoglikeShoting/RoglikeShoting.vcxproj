@@ -115,13 +115,18 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Actor.cpp" />
     <ClCompile Include="Bullte.cpp" />
     <ClCompile Include="BullteManager.cpp" />
+    <ClCompile Include="CollisionManager.cpp" />
     <ClCompile Include="CollisionSystem.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="EntityManager.cpp" />
     <ClCompile Include="GameScene.cpp" />
+    <ClCompile Include="IApplyEffect.cpp" />
+    <ClCompile Include="AttackEffect.cpp" />
+    <ClCompile Include="IDoCollisionEffect.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="MoveComponent.cpp" />
     <ClCompile Include="OrbitComponent.cpp" />
@@ -337,14 +342,19 @@
     <Xml Include="App\example\xml\test.xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Actor.h" />
     <ClInclude Include="Body.h" />
     <ClInclude Include="Bullte.h" />
     <ClInclude Include="BullteManager.h" />
+    <ClInclude Include="CollisionManager.h" />
     <ClInclude Include="CollisionSystem.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="EntityManager.h" />
     <ClInclude Include="GameScene.h" />
+    <ClInclude Include="IApplyEffect.h" />
+    <ClInclude Include="AttackEffect.h" />
+    <ClInclude Include="IDoCollisionEffect.h" />
     <ClInclude Include="MoveComponent.h" />
     <ClInclude Include="OrbitComponent.h" />
     <ClInclude Include="Player.h" />

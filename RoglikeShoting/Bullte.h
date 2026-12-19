@@ -1,30 +1,44 @@
 ﻿#pragma once
+#include "Entity.h"
+#include "AttackEffect.h"
 
-class Bullet
+class Bullet :public Entity
 {
 private:
-	Vec2 pos;
+
 	Vec2 velocity;
-	double radius = 5.0;
+
+	double radius = 10.0;
+
+	AttackEffect _AttackEffect;
+
+
 
 public:
+
 	Bullet(const Vec2& pos, const Vec2& velocity)
-		: pos(pos), velocity(velocity)
+		: Entity(pos,EntityID::Bullet), velocity(velocity),_AttackEffect(100)
 	{
+
+		setBody(radius);
 	}
 
-	void update(double deltaTime)
+	void update()override
 	{
-		pos += velocity * deltaTime;
+
+		move(Scene::DeltaTime() * velocity);
+
 	}
 
-	void draw() const
+	void draw() const override
 	{
-		Circle{ pos, radius }.draw();
+		Circle{ getPos(), radius}.draw();
+		Entity::draw();
 	}
 
-	const Vec2& getPos() const
+	IApplyEffect* getApplyEffect()
 	{
-		return pos;
+		return &_AttackEffect;
 	}
+	
 };

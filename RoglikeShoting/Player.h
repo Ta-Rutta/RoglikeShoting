@@ -1,29 +1,24 @@
 ﻿#pragma once
-#include "Entity.h"
+#include "Actor.h"
 
-class Player:public Entity
+class Player:public Actor
 {
 private:
 	//プレイヤーの仮ボディ
-	RectF rect{ Scene::CenterF(), 10, 10};
+	RectF rect{ {0,0}, 10, 10};
 
-	//プレイヤーの位置ベクトル
-	Vec2 pos = Scene::CenterF();
-
-	//プレイヤーの速度
-	double dev = 15;
-
+	double speed;
 
 public:
 
-	Player(int32_t hp);
+	Player(Vec2 pos, int hp);
 
 	void update()override;
 
-	void move();
 
 	void draw()const override;
 
-	Vec2 getPos();
+
+
 };
 

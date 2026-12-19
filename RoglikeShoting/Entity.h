@@ -1,20 +1,67 @@
 ﻿#pragma once
+enum class EntityID
+{
+	Player,
+	Enemy,
+	Item,
+	Bullet
+};
 
 class Entity
 {
 private:
-	int32_t _hp;
+
+	Vec2 _pos;
+	
+	//当たり判定
+	Circle _body;
+
+	EntityID _entityID;
+	
 
 public:
-	Entity(int32_t hp)
-		:_hp(hp)
+	Entity(Vec2 pos,EntityID id)
+		:_pos(pos),_entityID(id)
 	{
+
 	}
 
-	virtual void update() = 0;
+	virtual ~Entity() = default;
 
-	virtual void draw()const = 0;
+	virtual void update() {};
 
+	virtual void draw()const { _body.draw(Palette::Yellow); }
 
+	void setBody(double radi)
+	{
+		_body = Circle{ _pos,radi };
+	}
+
+	Circle* getBody()
+	{
+		return &_body;
+	}
+
+	EntityID getID()
+	{
+		return _entityID;
+	}
+
+	void move(Vec2 movement)
+	{
+		setPos(_pos + movement);
+	}
+
+	void setPos(Vec2 pos)
+	{
+		_pos = pos;
+		_body.setPos(pos);
+	}
+
+	Vec2 getPos()const
+	{
+		return _pos;
+	}
 };
 
+//当たり判定のベクトル←位置ベクトル→描画のベクトル

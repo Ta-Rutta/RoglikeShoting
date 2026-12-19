@@ -1,6 +1,8 @@
 ﻿#pragma once
 #include "BullteManager.h"
 #include "Player.h"
+#include "CollisionManager.h"
+#include "Enemy.h"
 
 using App = SceneManager<String>;
 
@@ -11,14 +13,17 @@ private:
 
 public:
 	BulletManager _BulletManager;
-   
-    Player player = Player(10);
-	// コンストラクタ（必ず実装する）
-	GameScene(const InitData& init)
-		: IScene{ init }
-	{
 
-	}
+	CollisionManager _CollisionManager;
+   
+	Player player;
+	Enemy enemy;
+	
+
+
+	// コンストラクタ（必ず実装する）
+	GameScene(const InitData& init);
+	
 
 
 
