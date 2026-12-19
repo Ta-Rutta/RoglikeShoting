@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
 #include "CollisionManager.h"
 
-void CollisionManager::addCollision(Entity* entity, Circle* circle, IApplyEffect* effect)
+void CollisionManager::addCollision(Entity* entity, Circle* circle, Array<IApplyEffect*> effect)
 {
 	ConflictElementTable[entity->getID()].push_back(ConflictElement{ entity,circle,effect });
 }
@@ -13,26 +13,57 @@ void CollisionManager::addCollidablePair(EntityID id1, EntityID id2)
 
 void CollisionManager::collisionExcute()
 {
+	Print(ConflictElementTable[EntityID::Bullet].size());
 	for (auto [EntityID1, EntityID2] : _CollisionPair)
 	{
 		for (int i = 0; i < ConflictElementTable[EntityID1].size(); i++)
 		{
 			for (int j = 0; j < ConflictElementTable[EntityID2].size(); j++)
 			{
-				
-				if (ConflictElementTable[EntityID1][i].circle->intersects(*ConflictElementTable[EntityID2][j].circle))
+
+				if (!ConflictElementTable[EntityID1][i].has_value() || !ConflictElementTable[EntityID2][j].has_value())continue;
+
+
+				if (ConflictElementTable[EntityID1][i]->circle->intersects(*ConflictElementTable[EntityID2][j]->circle))
 				{
-					if (ConflictElementTable[EntityID1][i].effect)
+					
+					for (auto effects : ConflictElementTable[EntityID1][i]->effect)
 					{
-						ConflictElementTable[EntityID1][i].effect->apply(ConflictElementTable[EntityID2][j].entity);
+						effects->apply(ConflictElementTable[EntityID2][j]->entity);
 					}
 
-					if (ConflictElementTable[EntityID2][j].effect)
+					for (auto effects : ConflictElementTable[EntityID2][j]->effect)
 					{
-						ConflictElementTable[EntityID2][j].effect->apply(ConflictElementTable[EntityID1][i].entity);
+						effects->apply(ConflictElementTable[EntityID1][i]->entity);
 					}
 				}
 			}
 		}
+
+		
+		ConflictElementTable[EntityID1].remove_if([](const Optional<ConflictElement> element)
+		{
+			return !element.has_value();	
+		});
+
+		ConflictElementTable[EntityID2].remove_if([](const Optional<ConflictElement> element)
+		{
+			return !element.has_value();
+		});
+		
 	}
 }
+
+void CollisionManager::removeCollision(EntityID id,Circle* body)
+{
+	
+	for (auto& element : ConflictElementTable[id])
+	{
+		if (element->circle == body)
+		{
+			element = none;
+		}
+	}
+
+}
+

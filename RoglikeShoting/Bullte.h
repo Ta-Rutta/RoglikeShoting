@@ -1,6 +1,8 @@
 ﻿#pragma once
 #include "Entity.h"
 #include "AttackEffect.h"
+#include "RemoveEffect.h"
+
 
 class Bullet :public Entity
 {
@@ -12,12 +14,12 @@ private:
 
 	AttackEffect _AttackEffect;
 
-
+	RemoveEffect _RemoveEffect;
 
 public:
 
-	Bullet(const Vec2& pos, const Vec2& velocity)
-		: Entity(pos,EntityID::Bullet), velocity(velocity),_AttackEffect(100)
+	Bullet(const Vec2& pos, const Vec2& velocity,CollisionManager* collisionManager)
+		: Entity(pos,EntityID::Bullet), velocity(velocity),_AttackEffect(100), _RemoveEffect(collisionManager,this)
 	{
 
 		setBody(radius);
@@ -36,9 +38,10 @@ public:
 		Entity::draw();
 	}
 
-	IApplyEffect* getApplyEffect()
+	Array<IApplyEffect*> getApplyEffect()
 	{
-		return &_AttackEffect;
+		Array<IApplyEffect*>ApplyEffects{ &_AttackEffect,&_RemoveEffect };
+		return ApplyEffects;
 	}
 	
 };

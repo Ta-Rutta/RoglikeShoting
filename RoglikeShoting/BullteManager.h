@@ -5,7 +5,7 @@
 class BulletManager
 {
 private:
-	Array<Bullet> bullets;
+	Array<Bullet*> bullets;
 
 	CollisionManager* _CollisionManager;
 
@@ -22,3 +22,5 @@ public:
 	void draw() const;
 
 };
+
+//ポインタでデータを管理するとメモリの

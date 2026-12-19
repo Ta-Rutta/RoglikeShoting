@@ -131,6 +131,7 @@
     <ClCompile Include="MoveComponent.cpp" />
     <ClCompile Include="OrbitComponent.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="RemoveEffect.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
@@ -358,6 +359,7 @@
     <ClInclude Include="MoveComponent.h" />
     <ClInclude Include="OrbitComponent.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="RemoveEffect.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="StraightOrbit.h" />
     <ClInclude Include="TitleScene.h" />

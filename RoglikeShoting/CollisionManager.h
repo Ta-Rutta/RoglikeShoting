@@ -7,13 +7,13 @@ struct ConflictElement
 {
 	Entity* entity;
 	Circle* circle;
-	IApplyEffect* effect;
+	Array<IApplyEffect*> effect;
 };
 
 class CollisionManager
 {
 private:
-	HashTable<EntityID, Array<ConflictElement>> ConflictElementTable;
+	HashTable<EntityID, Array<Optional<ConflictElement>>> ConflictElementTable;
 
 
 	Array<Entity*> _Entitys;
@@ -21,12 +21,13 @@ private:
 	Array<std::pair<EntityID, EntityID>> _CollisionPair;
 public:
 
-	void addCollision(Entity* entity, Circle* circle, IApplyEffect* effect = nullptr);
+	void addCollision(Entity* entity, Circle* circle, Array<IApplyEffect*> effect={});
 
 	void addCollidablePair(EntityID id1, EntityID id2);
 
 	void collisionExcute();
 
+	void removeCollision(EntityID id, Circle* body);
 
 };
 
