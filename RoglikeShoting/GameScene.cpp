@@ -26,7 +26,7 @@ void GameScene::update()
 	if (MouseL.down())
 	{
 		Vec2 origin = player->getPos();
-		Vec2 target = Cursor::PosF();
+		Vec2 target = camera.getMat3x2().inverse().transformPoint(Cursor::PosF());;
 
 		Vec2 direction = (target - origin).normalized();
 		Vec2 velocity = direction * 500.0;

@@ -86,10 +86,10 @@ void CollisionManager::removeCollision(EntityID id,Circle* body)
 	for (auto& element : ConflictElementTable[id])
 	{
 		
-			if (element && element->circle == body)
-			{
-				element = none;
-			}
+		if (element && element->circle == body)
+		{
+			element = none;
+		}
 		
 	}
 
