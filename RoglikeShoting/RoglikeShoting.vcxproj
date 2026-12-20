@@ -117,20 +117,22 @@
   <ItemGroup>
     <ClCompile Include="Actor.cpp" />
     <ClCompile Include="Bullte.cpp" />
-    <ClCompile Include="BullteManager.cpp" />
     <ClCompile Include="CollisionManager.cpp" />
     <ClCompile Include="CollisionSystem.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="EntityManager.cpp" />
     <ClCompile Include="GameScene.cpp" />
+    <ClCompile Include="HealEffect.cpp" />
     <ClCompile Include="IApplyEffect.cpp" />
     <ClCompile Include="AttackEffect.cpp" />
     <ClCompile Include="IDoCollisionEffect.cpp" />
+    <ClCompile Include="HealItem.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="MoveComponent.cpp" />
     <ClCompile Include="OrbitComponent.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PlayerAttackEffect.cpp" />
     <ClCompile Include="RemoveEffect.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
@@ -346,19 +348,21 @@
     <ClInclude Include="Actor.h" />
     <ClInclude Include="Body.h" />
     <ClInclude Include="Bullte.h" />
-    <ClInclude Include="BullteManager.h" />
     <ClInclude Include="CollisionManager.h" />
     <ClInclude Include="CollisionSystem.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="EntityManager.h" />
     <ClInclude Include="GameScene.h" />
+    <ClInclude Include="HealEffect.h" />
     <ClInclude Include="IApplyEffect.h" />
     <ClInclude Include="AttackEffect.h" />
     <ClInclude Include="IDoCollisionEffect.h" />
+    <ClInclude Include="HealItem.h" />
     <ClInclude Include="MoveComponent.h" />
     <ClInclude Include="OrbitComponent.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayerAttackEffect.h" />
     <ClInclude Include="RemoveEffect.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="StraightOrbit.h" />

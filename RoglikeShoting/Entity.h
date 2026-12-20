@@ -1,4 +1,6 @@
 ﻿#pragma once
+#include"IApplyEffect.h"
+
 enum class EntityID
 {
 	Player,
@@ -62,6 +64,9 @@ public:
 	{
 		return _pos;
 	}
+
+	virtual Array<IApplyEffect*> getApplyEffect() { return {}; };
+	
 };
 
 //当たり判定のベクトル←位置ベクトル→描画のベクトル

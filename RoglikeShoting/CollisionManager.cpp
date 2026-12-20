@@ -29,12 +29,38 @@ void CollisionManager::collisionExcute()
 					
 					for (auto effects : ConflictElementTable[EntityID1][i]->effect)
 					{
-						effects->apply(ConflictElementTable[EntityID2][j]->entity);
+						if (!ConflictElementTable[EntityID2][j].has_value())
+						{
+							effects->apply(nullptr);
+						}
+						else
+						{
+							effects->apply(ConflictElementTable[EntityID2][j]->entity);
+						}
+
+						if (!ConflictElementTable[EntityID1][i].has_value())
+						{
+							break;
+						}
 					}
+
+					if (!ConflictElementTable[EntityID1][i].has_value() || !ConflictElementTable[EntityID2][j].has_value())continue;
 
 					for (auto effects : ConflictElementTable[EntityID2][j]->effect)
 					{
-						effects->apply(ConflictElementTable[EntityID1][i]->entity);
+						if (!ConflictElementTable[EntityID1][i].has_value())
+						{
+							effects->apply(nullptr);
+						}
+						else
+						{
+							effects->apply(ConflictElementTable[EntityID1][i]->entity);
+						}
+
+						if (!ConflictElementTable[EntityID2][j].has_value())
+						{
+							break;
+						}
 					}
 				}
 			}
@@ -59,10 +85,12 @@ void CollisionManager::removeCollision(EntityID id,Circle* body)
 	
 	for (auto& element : ConflictElementTable[id])
 	{
-		if (element->circle == body)
-		{
-			element = none;
-		}
+		
+			if (element && element->circle == body)
+			{
+				element = none;
+			}
+		
 	}
 
 }

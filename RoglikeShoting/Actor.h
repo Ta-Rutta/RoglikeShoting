@@ -10,7 +10,7 @@ public:
 
 	Actor(Vec2 pos, EntityID id,int hp);
 
-	void setHp(int hp);
+	bool setHp(int hp);
 
 	int getHp();
 

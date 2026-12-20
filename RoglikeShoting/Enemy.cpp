@@ -4,7 +4,7 @@
 Enemy::Enemy(Vec2 pos, int hp)
 	:Actor(pos, EntityID::Enemy, hp)
 {
-	setBody(100);
+	setBody(10);
 }
 
 void Enemy::update()

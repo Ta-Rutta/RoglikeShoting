@@ -1,8 +1,10 @@
 ﻿#pragma once
-#include "BullteManager.h"
 #include "Player.h"
 #include "CollisionManager.h"
 #include "Enemy.h"
+#include "EntityManager.h"
+#include "HealItem.h"
+
 
 using App = SceneManager<String>;
 
@@ -11,15 +13,13 @@ class GameScene:public App::Scene
 private:
 	double _deltaTime=0;
 
+	Camera2D camera;
+
 public:
-	BulletManager _BulletManager;
+	EntityManager _EntityManager;
 
 	CollisionManager _CollisionManager;
-   
-	Player player;
-	Enemy enemy;
-	
-
+	Player* player;
 
 	// コンストラクタ（必ず実装する）
 	GameScene(const InitData& init);

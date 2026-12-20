@@ -8,9 +8,11 @@ Actor::Actor(Vec2 pos, EntityID id, int hp)
 {
 }
 
-void Actor::setHp(int hp)
+bool Actor::setHp(int hp)
 {
 	_hp = hp;
+	if (_hp <= 0)return true;
+	else return false;
 }
 
 int Actor::getHp()

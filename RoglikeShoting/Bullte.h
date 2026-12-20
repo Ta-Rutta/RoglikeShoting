@@ -4,6 +4,7 @@
 #include "RemoveEffect.h"
 
 
+
 class Bullet :public Entity
 {
 private:
@@ -18,8 +19,8 @@ private:
 
 public:
 
-	Bullet(const Vec2& pos, const Vec2& velocity,CollisionManager* collisionManager)
-		: Entity(pos,EntityID::Bullet), velocity(velocity),_AttackEffect(100), _RemoveEffect(collisionManager,this)
+	Bullet(const Vec2& pos, const Vec2& velocity,EntityManager* entityManager)
+		: Entity(pos,EntityID::Bullet), velocity(velocity),_AttackEffect(100,entityManager), _RemoveEffect(entityManager,this)
 	{
 
 		setBody(radius);
@@ -38,7 +39,7 @@ public:
 		Entity::draw();
 	}
 
-	Array<IApplyEffect*> getApplyEffect()
+	Array<IApplyEffect*> getApplyEffect()override
 	{
 		Array<IApplyEffect*>ApplyEffects{ &_AttackEffect,&_RemoveEffect };
 		return ApplyEffects;

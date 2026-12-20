@@ -2,11 +2,15 @@
 #include "AttackEffect.h"
 #include "Actor.h"
 
+
 void AttackEffect::apply(Entity* target)
 {
 	if (Actor* actor = dynamic_cast<Actor*>(target))
 	{
 		int damage = actor->getHp() - power;
-		actor->setHp(damage);
+		if (actor->setHp(damage))
+		{
+			_entityManager->removeEntity(target);
+		}
 	}
 }

@@ -1,7 +1,6 @@
 ﻿#pragma once
 #include "Entity.h"
 #include"IDoCollisionEffect.h"
-#include "IApplyEffect.h"
 
 struct ConflictElement
 {

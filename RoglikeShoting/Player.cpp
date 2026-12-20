@@ -36,7 +36,6 @@ void Player::update()
 void Player::draw()const
 {
 	rect.movedBy(getPos()).draw(Palette::White);
-	Print(rect.pos);
 	Entity::draw();
 }
 

@@ -1,31 +1,38 @@
 ﻿#include "stdafx.h"
 #include "GameScene.h"
+#include "Bullte.h"
 
 GameScene::GameScene(const InitData& init)
-	: IScene{ init },player(Scene::CenterF(), 10),enemy(Scene::CenterF(), 10)
+	: IScene{ init },player(new Player{ Scene::CenterF(), 10 }),camera(Camera2D{ Vec2{ 0, 0 }, 1.0 ,CameraControl::None_ })
 {
-	_BulletManager.setCollisionManager(&_CollisionManager);
-	_CollisionManager.addCollision(&player, player.getBody());
-	_CollisionManager.addCollision(&enemy, enemy.getBody());
+	_EntityManager.setCollisionManager(&_CollisionManager);
+	_EntityManager.spawn(player);
+	_EntityManager.spawn(new Enemy{ Scene::CenterF(), 100000 });
+	_EntityManager.spawn(new HealItem{ {200,200}, &_EntityManager});
 
 	_CollisionManager.addCollidablePair(EntityID::Bullet, EntityID::Enemy);
+	_CollisionManager.addCollidablePair(EntityID::Item, EntityID::Player);
 }
 
 void GameScene::update()
 {
-	player.update();
-	enemy.update();
-	_BulletManager.update();
+	camera.update();
+	{
+		camera.setTargetCenter(player->getPos());
+	}
+	
+	_EntityManager.update();
 
 	if (MouseL.down())
 	{
-		Vec2 origin = player.getPos();
+		Vec2 origin = player->getPos();
 		Vec2 target = Cursor::PosF();
 
 		Vec2 direction = (target - origin).normalized();
 		Vec2 velocity = direction * 500.0;
 
-		_BulletManager.spawn(origin, velocity);
+		
+		_EntityManager.spawn(new Bullet{ origin, velocity,&_EntityManager });
 	}
 
 	_CollisionManager.collisionExcute();
@@ -33,7 +40,24 @@ void GameScene::update()
 
 void GameScene::draw()const
 {
-	player.draw();
-	enemy.draw();
-	_BulletManager.draw();
+
+	// 2D カメラを更新
+	
+	{
+	const auto t = camera.createTransformer();
+	for (int32 x = 0; x < 8; ++x)
+	{
+		for (int32 y = 0; y < 6; ++y)
+		{
+			if (IsEven(x + y))
+			{
+				Rect{ (x * 100), (y * 100), 100 }.draw(Palette::Skyblue);
+			}
+		}
+	}
+
+	
+	
+		_EntityManager.draw();
+	}
 }
