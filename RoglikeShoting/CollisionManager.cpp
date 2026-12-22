@@ -13,9 +13,10 @@ void CollisionManager::addCollidablePair(EntityID id1, EntityID id2)
 
 void CollisionManager::collisionExcute()
 {
-	Print(ConflictElementTable[EntityID::Bullet].size());
+	
 	for (auto [EntityID1, EntityID2] : _CollisionPair)
 	{
+		//for(auto& )
 		for (int i = 0; i < ConflictElementTable[EntityID1].size(); i++)
 		{
 			for (int j = 0; j < ConflictElementTable[EntityID2].size(); j++)
@@ -24,7 +25,7 @@ void CollisionManager::collisionExcute()
 				if (!ConflictElementTable[EntityID1][i].has_value() || !ConflictElementTable[EntityID2][j].has_value())continue;
 
 
-				if (ConflictElementTable[EntityID1][i]->circle->intersects(*ConflictElementTable[EntityID2][j]->circle))
+				if (ConflictElementTable[EntityID1][i]->body->intersects(*ConflictElementTable[EntityID2][j]->body))
 				{
 					
 					for (auto effects : ConflictElementTable[EntityID1][i]->effect)
@@ -86,7 +87,7 @@ void CollisionManager::removeCollision(EntityID id,Circle* body)
 	for (auto& element : ConflictElementTable[id])
 	{
 		
-		if (element && element->circle == body)
+		if (element && element->body == body)
 		{
 			element = none;
 		}

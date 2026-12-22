@@ -10,7 +10,8 @@ GameScene::GameScene(const InitData& init)
 	_EntityManager.spawn(new Enemy{ Scene::CenterF(), 100000 });
 	_EntityManager.spawn(new HealItem{ {200,200}, &_EntityManager});
 
-	_CollisionManager.addCollidablePair(EntityID::Bullet, EntityID::Enemy);
+	_CollisionManager.addCollidablePair(EntityID::PBullet, EntityID::Enemy);
+	_CollisionManager.addCollidablePair(EntityID::EBullet, EntityID::Player);
 	_CollisionManager.addCollidablePair(EntityID::Item, EntityID::Player);
 }
 
@@ -32,7 +33,7 @@ void GameScene::update()
 		Vec2 velocity = direction * 500.0;
 
 		
-		_EntityManager.spawn(new Bullet{ origin, velocity,&_EntityManager });
+		_EntityManager.spawn(new Bullet{ origin, velocity,EntityID::PBullet,&_EntityManager });
 	}
 
 	_CollisionManager.collisionExcute();

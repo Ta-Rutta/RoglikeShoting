@@ -19,8 +19,8 @@ private:
 
 public:
 
-	Bullet(const Vec2& pos, const Vec2& velocity,EntityManager* entityManager)
-		: Entity(pos,EntityID::Bullet), velocity(velocity),_AttackEffect(100,entityManager), _RemoveEffect(entityManager,this)
+	Bullet(const Vec2& pos, const Vec2& velocity,EntityID id,EntityManager* entityManager)
+		: Entity(pos,id), velocity(velocity),_AttackEffect(100,entityManager), _RemoveEffect(entityManager,this)
 	{
 
 		setBody(radius);

@@ -6,7 +6,8 @@ enum class EntityID
 	Player,
 	Enemy,
 	Item,
-	Bullet
+	PBullet,
+	EBullet
 };
 
 class Entity

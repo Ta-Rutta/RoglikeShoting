@@ -5,7 +5,7 @@
 struct ConflictElement
 {
 	Entity* entity;
-	Circle* circle;
+	Circle* body;
 	Array<IApplyEffect*> effect;
 };
 

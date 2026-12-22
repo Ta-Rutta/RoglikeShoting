@@ -20,10 +20,11 @@ void EntityManager::update()
 	// 画面外に出た弾を削除
 	entities.remove_if([&](Entity* Entity)
 	{
-		if (Entity->getID() != EntityID::Bullet)return false;
+		if (Entity->getID() != EntityID::PBullet || Entity->getID() != EntityID::EBullet)return false;
+
 		if (!Entity->getPos().intersects(Scene::Rect()))
 		{
-			_CollisionManager->removeCollision(EntityID::Bullet, Entity->getBody());
+			_CollisionManager->removeCollision(Entity->getID(), Entity->getBody());
 			delete Entity;
 			return true;
 		}
