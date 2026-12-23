@@ -4,6 +4,7 @@
 class Actor:public Entity
 {
 protected:
+
 	int _hp;
 
 public:

@@ -128,6 +128,7 @@
     <ClCompile Include="AttackEffect.cpp" />
     <ClCompile Include="IDoCollisionEffect.cpp" />
     <ClCompile Include="HealItem.cpp" />
+    <ClCompile Include="LevelManager.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="MoveComponent.cpp" />
     <ClCompile Include="OrbitComponent.cpp" />
@@ -359,6 +360,7 @@
     <ClInclude Include="AttackEffect.h" />
     <ClInclude Include="IDoCollisionEffect.h" />
     <ClInclude Include="HealItem.h" />
+    <ClInclude Include="LevelManager.h" />
     <ClInclude Include="MoveComponent.h" />
     <ClInclude Include="OrbitComponent.h" />
     <ClInclude Include="Player.h" />
