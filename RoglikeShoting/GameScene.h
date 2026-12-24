@@ -4,23 +4,19 @@
 #include "Enemy.h"
 #include "EntityManager.h"
 #include "HealItem.h"
+#include "LevelManager.h"
 
 
 using App = SceneManager<String>;
 
 class GameScene:public App::Scene
 {
-private:
-	double _deltaTime=0;
-
-	Camera2D camera;
-
 public:
-	EntityManager _EntityManager;
-
+	
 	CollisionManager _CollisionManager;
-	Player* player;
-
+	Player* _Player;
+	LevelManager _LevelManager;
+	EntityManager _EntityManager;
 	// コンストラクタ（必ず実装する）
 	GameScene(const InitData& init);
 	
@@ -32,5 +28,11 @@ public:
 
 	// 描画関数
 	void draw() const override;
+
+private:
+	double _deltaTime = 0;
+
+	Camera2D camera;
+
 };
 

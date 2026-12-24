@@ -3,10 +3,10 @@
 #include "Bullte.h"
 
 GameScene::GameScene(const InitData& init)
-	: IScene{ init },player(new Player{ Scene::CenterF(), 10 }),camera(Camera2D{ Vec2{ 0, 0 }, 1.0 ,CameraControl::None_ })
-{
+	: IScene{ init }, _Player(new Player{ Scene::CenterF(), 10 }),_LevelManager(LevelManager{_Player}), camera(Camera2D{_Player->getPos(), 1.0 ,CameraControl::None_})
+{	
 	_EntityManager.setCollisionManager(&_CollisionManager);
-	_EntityManager.spawn(player);
+	_EntityManager.spawn(_Player);
 	_EntityManager.spawn(new Enemy{ Scene::CenterF(), 100000 });
 	_EntityManager.spawn(new HealItem{ {200,200}, &_EntityManager});
 
@@ -17,16 +17,19 @@ GameScene::GameScene(const InitData& init)
 
 void GameScene::update()
 {
+	if (KeyEnter.down())_LevelManager.getExp(100);
+
+
 	camera.update();
 	{
-		camera.setTargetCenter(player->getPos());
+		camera.setTargetCenter(_Player->getPos());
 	}
 	
 	_EntityManager.update();
 
 	if (MouseL.down())
 	{
-		Vec2 origin = player->getPos();
+		Vec2 origin = _Player->getPos();
 		Vec2 target = camera.getMat3x2().inverse().transformPoint(Cursor::PosF());;
 
 		Vec2 direction = (target - origin).normalized();

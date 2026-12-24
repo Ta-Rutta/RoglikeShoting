@@ -1,9 +1,9 @@
 ﻿#include "stdafx.h"
 #include "CollisionManager.h"
 
-void CollisionManager::addCollision(Entity* entity, Circle* circle, Array<IApplyEffect*> effect)
+void CollisionManager::addCollision(Entity* entity, Circle* circle, Array<EntityID> collisionPartnar, Array<IApplyEffect*> effect)
 {
-	ConflictElementTable[entity->getID()].push_back(ConflictElement{ entity,circle,effect });
+	ConflictElementTable[entity->getID()].push_back(ConflictElement{ entity,circle,collisionPartnar,effect });
 }
 
 void CollisionManager::addCollidablePair(EntityID id1, EntityID id2)
@@ -11,6 +11,7 @@ void CollisionManager::addCollidablePair(EntityID id1, EntityID id2)
 	_CollisionPair.push_back({ std::max(id1,id2),std::min(id1,id2) });
 }
 
+//当たり判定の所有者，当たり判定，衝突対象のEntityID配列，衝突効果配列
 void CollisionManager::collisionExcute()
 {
 	

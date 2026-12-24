@@ -31,12 +31,15 @@ void Player::update()
 	setPos(pos);
 
 	_hp = std::clamp(0, _hp, _maxHp);
+	Print(_speed);
+	Print(_maxHp);
 }
 
 
 
 void Player::draw()const
 {
+	
 	rect.movedBy(getPos()).draw(Palette::White);
 	Entity::draw();
 

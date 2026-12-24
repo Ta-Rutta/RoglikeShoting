@@ -6,6 +6,7 @@ struct ConflictElement
 {
 	Entity* entity;
 	Circle* body;
+	Array<EntityID> collisionPartnar;
 	Array<IApplyEffect*> effect;
 };
 
@@ -20,7 +21,7 @@ private:
 	Array<std::pair<EntityID, EntityID>> _CollisionPair;
 public:
 
-	void addCollision(Entity* entity, Circle* circle, Array<IApplyEffect*> effect={});
+	void addCollision(Entity* entity, Circle* circle,Array<EntityID> collisionPartnar ,Array<IApplyEffect*> effect={});
 
 	void addCollidablePair(EntityID id1, EntityID id2);
 

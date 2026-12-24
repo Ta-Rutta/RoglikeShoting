@@ -116,6 +116,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Actor.cpp" />
+    <ClCompile Include="AttackSkill.cpp" />
     <ClCompile Include="Bullte.cpp" />
     <ClCompile Include="CollisionManager.cpp" />
     <ClCompile Include="CollisionSystem.cpp" />
@@ -347,6 +348,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Actor.h" />
+    <ClInclude Include="AttackSkill.h" />
     <ClInclude Include="Body.h" />
     <ClInclude Include="Bullte.h" />
     <ClInclude Include="CollisionManager.h" />

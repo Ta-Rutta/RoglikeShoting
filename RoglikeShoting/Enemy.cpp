@@ -9,7 +9,7 @@ Enemy::Enemy(Vec2 pos, int hp)
 
 void Enemy::update()
 {
-	Print(_hp);
+
 }
 
 void Enemy::draw() const
